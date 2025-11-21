@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CryptoPulse - Live Crypto Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/tailwindcss-cdn@3.4.10/tailwindcss.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="styles/main.css">
+  <style type="text/tailwindcss" data-teda="tailwind-apply">
+    @layer components {
+      .btn-primary { @apply inline-flex items-center justify-center bg-[#0EA5E9] text-white font-medium rounded-lg px-5 py-3 shadow-lg hover:shadow-xl hover:bg-[#0894d0] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0EA5E9]/40 transition-all duration-300; }
+      .btn-secondary { @apply inline-flex items-center justify-center bg-white text-[#0B1220] border border-black/10 rounded-lg px-5 py-3 shadow-sm hover:shadow-md hover:border-black/20 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-black/10 transition-all duration-300; }
+      .badge { @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium bg-[#E6F7FE] text-[#0EA5E9] ring-1 ring-black/5; }
+      .card { @apply bg-white rounded-2xl shadow-xl ring-1 ring-black/5; }
+      .input { @apply w-full bg-white border border-black/10 rounded-lg px-4 py-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 transition-all; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased text-[#0B1220] bg-white" style="font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, 'Apple Color Emoji', 'Segoe UI Emoji';">
+  <header class="w-full">
+    <nav class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <img src="assets/logo.svg" alt="CryptoPulse" class="w-9 h-9 drop-shadow-sm"/>
+        <span class="font-semibold text-lg" style="font-family: 'Space Grotesk', Inter, sans-serif;">CryptoPulse</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <a href="app.html" class="btn-primary">Open Dashboard</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#E6F7FE] blur-2xl opacity-70"></div>
+        <div class="absolute -bottom-28 -right-24 w-80 h-80 rounded-full bg-[#F0F9FF] blur-2xl opacity-90"></div>
+      </div>
+      <div class="max-w-6xl mx-auto px-6 pt-10 pb-20 md:pt-16 md:pb-28">
+        <div class="flex flex-col items-center text-center gap-6">
+          <span class="badge">Live market data</span>
+          <h1 class="text-4xl md:text-6xl font-bold tracking-tight leading-[1.1]" style="font-family: 'Space Grotesk', Inter, sans-serif;">
+            Track the crypto market in real time
+          </h1>
+          <p class="text-lg md:text-xl text-black/70 max-w-2xl">
+            Beautiful, fast, and accurate price tracking for the most popular tokens. Search, sort, and create your personal watchlist with auto-refreshing data.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center gap-3 mt-2">
+            <a href="app.html" class="btn-primary w-full sm:w-auto">Open Dashboard</a>
+            <a href="#features" class="btn-secondary w-full sm:w-auto">See features</a>
+          </div>
+          <div class="w-full max-w-4xl mt-10">
+            <div class="card p-4 md:p-6">
+              <div class="h-48 md:h-56 rounded-xl bg-white ring-1 ring-black/5 relative overflow-hidden">
+                <div class="absolute inset-0 p-6">
+                  <div class="flex items-end gap-2 h-full">
+                    <div class="h-8 w-1.5 bg-[#0EA5E9] rounded-t"></div>
+                    <div class="h-16 w-1.5 bg-[#0EA5E9] rounded-t"></div>
+                    <div class="h-10 w-1.5 bg-[#10B981] rounded-t"></div>
+                    <div class="h-24 w-1.5 bg-[#EF4444] rounded-t"></div>
+                    <div class="h-14 w-1.5 bg-[#10B981] rounded-t"></div>
+                    <div class="h-20 w-1.5 bg-[#0EA5E9] rounded-t"></div>
+                    <div class="h-12 w-1.5 bg-[#EF4444] rounded-t"></div>
+                    <div class="flex-1"></div>
+                    <svg viewBox="0 0 280 80" class="w-[280px] h-20 text-[#10B981] opacity-80">
+                      <path d="M0,40 L20,35 L40,45 L60,28 L80,50 L100,38 L120,60 L140,30 L160,35 L180,18 L200,25 L220,15 L240,28 L260,10 L280,20" fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div class="text-xs text-black/50 mt-3">Illustrative preview</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="max-w-6xl mx-auto px-6 pb-16">
+      <div class="grid gap-6 md:gap-8">
+        <div class="card p-6 md:p-8">
+          <div class="flex items-start gap-4">
+            <div class="shrink-0 w-10 h-10 rounded-lg bg-[#E6F7FE] text-[#0EA5E9] flex items-center justify-center shadow-sm">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18m9-9H3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-xl" style="font-family: 'Space Grotesk', Inter, sans-serif;">Real-time pricing</h3>
+              <p class="text-black/70 mt-1">Live prices for top market cap assets with 1h, 24h, and 7d changes, plus mini sparklines.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card p-6 md:p-8">
+          <div class="flex items-start gap-4">
+            <div class="shrink-0 w-10 h-10 rounded-lg bg-[#E6F7FE] text-[#0EA5E9] flex items-center justify-center shadow-sm">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M5 12l4-4m-4 4l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-xl" style="font-family: 'Space Grotesk', Inter, sans-serif;">Search and sort</h3>
+              <p class="text-black/70 mt-1">Find tokens instantly and sort by price, percent change, or market cap in one click.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card p-6 md:p-8">
+          <div class="flex items-start gap-4">
+            <div class="shrink-0 w-10 h-10 rounded-lg bg-[#E6F7FE] text-[#0EA5E9] flex items-center justify-center shadow-sm">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21l-8-7a5 5 0 118-6 5 5 0 118 6l-8 7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-xl" style="font-family: 'Space Grotesk', Inter, sans-serif;">Personal watchlist</h3>
+              <p class="text-black/70 mt-1">Star favorites and filter to your watchlist. Your choices are saved in your browser.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-center mt-10">
+        <a href="app.html" class="btn-primary">Start tracking now</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-black/10">
+    <div class="max-w-6xl mx-auto px-6 py-8 text-sm text-black/60">
+      Built for crypto enthusiasts. Data sourced from public APIs.
+    </div>
+  </footer>
+  <script src="scripts/helpers.js"></script>
+  <script src="scripts/ui.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>
